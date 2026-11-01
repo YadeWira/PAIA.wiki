@@ -4,8 +4,10 @@ PAIA (packAnimatedImage Algorithm) recompresses **animated images**
 without loss: GIF, WebP, FLI/FLC, ANI and IFF ANIM files shrink, and
 `paia x` gives back the original **byte for byte**. It is written in
 FreePascal, with the hottest part of the GIF model in C, and no
-libraries. It is a **proof of concept**: nothing to download yet, and
-the format is not frozen.
+libraries. It is a **proof of concept**: nothing to download yet. As in
+the whole family, the formats freeze at 1.0.0: until then a file made by
+a 0.x version may not open in a later one; from 1.0.0 on, what is
+published can be read forever.
 
 ```sh
 paia a anim.gif          # -> anim.paia
