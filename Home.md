@@ -4,7 +4,8 @@ PAIA (packAnimatedImage Algorithm) recompresses **animated images**
 without loss: GIF, WebP, FLI/FLC, ANI and IFF ANIM files shrink, and
 `paia x` gives back the original **byte for byte**. It is written in
 FreePascal, with the hottest part of the GIF model in C, and no
-libraries. It is a **proof of concept**: nothing to download yet. As in
+libraries. It is a **proof of concept**; the first release is
+[0.1.0](https://github.com/YadeWira/PAIA/releases/tag/v0.1.0). As in
 the whole family, the formats freeze at 1.0.0: until then a file made by
 a 0.x version may not open in a later one; from 1.0.0 on, what is
 published can be read forever.
@@ -36,6 +37,7 @@ PAIA belongs to a family of recompressors that share that rule.
 - [[What PAIA handles|What-PAIA-handles]]: which formats, which parts of them, and what goes as bytes
 - [[Benchmarks]]: sizes against xz and 7-Zip, format by format, and speed
 - [[How it works|How-it-works]]: the two ways PAIA takes a format apart and puts it back
+- [[Releases]]: downloading the command, and what changed in each version
 - [[Building]]: from source, and running the tests
 
 The codec's full notes, with the history of every measurement, are in
