@@ -15,6 +15,28 @@
 | a huge declared size | refused before decoding (`--max-output`, 256 MB by default) |
 | the same bytes everywhere | every platform and build writes the same `.paia` (CI) |
 
+## Against the other tools that recompress GIF
+
+Measured on 08/11/2026 (`scripts/compare/flips.py` and `fuzz.py`), on
+five small GIFs of the GIF set (3 to 4 KB) for the flips and seven for the
+damaged inputs; precomp 0.4.8 and paq8px v217 `-8` as in
+[[Benchmarks]].
+
+| | PAIA | precomp | paq8px |
+|---|---|---|---|
+| 1,000 single-bit flips in the compressed file: a wrong GIF given back without an error | **0** | 198 | 960 |
+| the same flips: a wrong GIF left under the output's name, error or not | **0** | 971 | 996 |
+| the same flips: refused, nothing written | 996 | 1 | 4 |
+| 1,000 damaged GIFs (1 to 8 random bytes changed) taken that do not come back | **0** | 0 | 0 |
+| checks the original's size and hash when extracting | **yes** (BLAKE3) | no | no |
+| decompresses its whole output and compares before writing | **yes** | no (only each stream it rebuilds) | no |
+| a symbolic link at the output's name | replaced with `-f`, refused without; never written through | asks, and writes nothing without an answer | **written through** |
+| killed (`kill -9`) while compressing an 8 MB GIF | nothing under the output's name | an empty file there | an empty file there |
+
+PAIA's 4 other flips fell in the arithmetic coder's padding: the original
+came back, as the hash proved. Of paq8px's wrong files, 34 took over two
+minutes to decode a 3 KB GIF.
+
 ## By design
 
 - **Verified before written**, both ways: the original's size and hash
