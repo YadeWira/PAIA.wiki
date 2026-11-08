@@ -35,11 +35,12 @@ checking its hash: `xattr -d com.apple.quarantine paia`.
 
 ```sh
 paia --version
-paia a some.gif && paia t some.paia
+paia selftest
 ```
 
-(There is no `paia selftest` yet; it comes with the family's full
-command set, see [[Using paia|Using-paia]].)
+`selftest` compresses the samples inside the binary on every path of the
+model this build has, checks that each gives the expected bytes, and
+extracts them back.
 
 The zpaq-std plugin is built from source for now:
 [[The zpaq-std plugin|The-zpaq-std-plugin]]. There is no library yet.

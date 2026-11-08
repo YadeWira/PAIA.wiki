@@ -5,11 +5,14 @@
 | a bit flipped in a `.paia` | refused (size or BLAKE3-128 hash), unless it was in the arithmetic coder's padding, where the original still comes back, as the hash proves |
 | a truncated `.paia` | refused |
 | damaged or hostile input files | taken apart within their own bounds: what does not parse goes as bytes; the zpaq-std plugin went through 300 damaged and truncated files with no failure |
-| a codec bug | `a` decompresses and compares before writing; the file is then stored as it is (`codec failed`) |
+| a codec bug | `a` decompresses and compares before writing; the file is then stored as it is, and the run ends with 3 (a bug) |
+| any other bug | caught, reported with what to do (`paia report`), exit 3; nothing half written |
 | a `.paia` from a later version | refused as "unknown stream version", never misread |
 | a `.paia` from an earlier release | read: tests check it on every platform |
-| killed while writing | the output is written under a temporary name and renamed: never a half file under the final name |
-| an output that exists | an error, unless `-f` |
+| killed while writing | the output is a temporary, flushed to the disk, renamed, its folder flushed: never a half file under the final name. SIGINT, SIGTERM, SIGHUP and SIGPIPE delete the temporaries; what a `kill -9` or a power cut leaves is named by the next run, and `--clean-temps` deletes it |
+| a power cut | an output is whole or not there |
+| an output that exists | an error, unless `-f`; a symbolic link with its name is never written through |
+| a huge declared size | refused before decoding (`--max-output`, 256 MB by default) |
 | the same bytes everywhere | every platform and build writes the same `.paia` (CI) |
 
 ## By design
@@ -28,5 +31,3 @@
 - **No repair**: a damaged `.paia` is refused, not mended.
 - **No authentication or encryption**: the hash finds damage, not
   tampering by someone who rewrites the hash too.
-- **Not yet**: fsync of the file and its folder, cleaning up temporary
-  files after a signal, `--clean-temps` (the family's durable writes).

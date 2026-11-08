@@ -36,8 +36,8 @@ runs on ([[The zpaq-std plugin|The-zpaq-std-plugin]]).
 
 | | what it covers |
 |---|---|
-| `run_tests.sh` | BLAKE3; every sample through the checked and the release builds (the same `.paia`), extracted and compared; a byte damaged in each `.paia` (refused, or the original); no "codec failed"; the files of 0.1.0 |
-| `.github/test.sh` | the three builds, the samples, the files of 0.1.0, the stream hash for CI's cross-platform check, the plugin |
+| `run_tests.sh` | BLAKE3; every sample through the checked and the release builds (the same `.paia`), extracted and compared; a byte damaged in each `.paia` (refused, or the original); `a` never ending with an error of its own; the files of 0.1.0; the command from the outside (`tests/cli.sh`, 133 cells) |
+| `.github/test.sh` | the three builds, `selftest` of each, the samples, the files of 0.1.0, the stream hash for CI's cross-platform check, the plugin |
 
 The samples are all made for PAIA (`tests/README.md`): by ImageMagick,
 ffmpeg, gif2webp and cwebp, and by `tests/tools/mk*.py` for the formats
