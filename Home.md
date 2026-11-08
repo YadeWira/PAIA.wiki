@@ -1,24 +1,17 @@
 # PAIA
 
 PAIA (packAnimatedImage Algorithm) recompresses **animated images**
-without loss: GIF, WebP, FLI/FLC, ANI and IFF ANIM files shrink, and
-`paia x` gives back the original **byte for byte**. It is written in
-FreePascal, with the hottest part of the GIF model in C, and no
-libraries. It is a **proof of concept**; the first release is
-[0.1.0](https://github.com/YadeWira/PAIA/releases/tag/v0.1.0). As in
-the whole family, the formats freeze at 1.0.0: until then a file made by
-a 0.x version may not open in a later one; from 1.0.0 on, what is
-published can be read forever.
+without loss: on the sample corpus, GIF to 42% of its size, FLI/FLC to
+31%, ANI to 8%, IFF ANIM to 45%, animated WebP to 77% (xz -9e: 96%, 46%,
+15%, 52%, 89%). The original comes back **byte for byte**, verified
+before anything is written. FreePascal, with the GIF pixel model's core
+in C; no libraries. The latest release is
+[0.1.0](https://github.com/YadeWira/PAIA/releases/tag/v0.1.0).
 
 ```sh
 paia a anim.gif          # -> anim.paia
 paia x anim.paia         # -> anim.gif, the same file byte for byte
-paia t anim.paia         # extract in memory and check
 ```
-
-Nothing is written under an output's name unless it verified: `a`
-decompresses its own result and compares it with the input first, and
-`x` checks the size and the BLAKE3 hash the `.paia` carries.
 
 ## The family
 
@@ -34,11 +27,27 @@ PAIA belongs to a family of recompressors that share that rule.
 
 ## Pages
 
-- [[What PAIA handles|What-PAIA-handles]]: which formats, which parts of them, and what goes as bytes
-- [[Benchmarks]]: sizes against xz and 7-Zip, format by format, and speed
-- [[How it works|How-it-works]]: the two ways PAIA takes a format apart and puts it back
-- [[Releases]]: downloading the command, and what changed in each version
-- [[Building]]: from source, and running the tests
+- [[Installing]]: the release archives, checking them
+- [[Using paia|Using-paia]]: the commands, switches and exit codes
+- [[What PAIA handles|What-PAIA-handles]]: which formats and parts of them, and what goes as bytes
+- [[Benchmarks]]: sizes against xz, 7-Zip and zpaq-std, and speed
+- [[Safety and robustness|Safety-and-robustness]]: damaged files, verification, writing
+- [[Reporting bugs|Reporting-bugs]]: what to send
+- [[The zpaq-std plugin|The-zpaq-std-plugin]]: PAIA's codecs in zpaq-std archives
+- [[Library and 7-Zip|Library-and-7-Zip]]: not yet
+- [[Platforms]]: what is built and tested where
+- [[Building]]: from source, and the tests
+- [[Source layout|Source-layout]]: which file does what
+- [[FreePascal pitfalls|FreePascal-pitfalls]]: the traps met on the way
+- [[How it works|How-it-works]]: a short tour
+- [[Releases]]: what changed in each version
+- [[FAQ]]
 
-The codec's full notes, with the history of every measurement, are in
-[doc/CODEC.md](https://github.com/YadeWira/PAIA/blob/main/doc/CODEC.md).
+The reference is in the repository's `doc/`:
+[CLI.md](https://github.com/YadeWira/PAIA/blob/main/doc/CLI.md),
+[CODEC.md](https://github.com/YadeWira/PAIA/blob/main/doc/CODEC.md) (the
+models, with every measurement),
+[PLUGIN.md](https://github.com/YadeWira/PAIA/blob/main/doc/PLUGIN.md) and
+[STABILITY.md](https://github.com/YadeWira/PAIA/blob/main/doc/STABILITY.md):
+no format is frozen yet, but every `.paia` a release has written opens
+in every later version.
