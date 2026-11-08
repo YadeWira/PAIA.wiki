@@ -1,9 +1,9 @@
 # PAIA
 
 PAIA (packAnimatedImage Algorithm) recompresses **animated images**
-without loss: on the sample corpus, GIF to 42% of its size, FLI/FLC to
-31%, ANI to 8%, IFF ANIM to 45%, animated WebP to 77% (xz -9e: 96%, 46%,
-15%, 52%, 89%). The original comes back **byte for byte**, verified
+without loss: on the sample corpus, GIF to 45% of its size, FLI/FLC to
+31%, ANI to 8%, IFF ANIM to 45%, WebP to 85% (xz -9e: 97%, 46%, 15%,
+52%, 95%; [[Benchmarks]]). The original comes back **byte for byte**, verified
 before anything is written. FreePascal, with the GIF pixel model's core
 in C; no libraries. The latest release is
 [0.1.0](https://github.com/YadeWira/PAIA/releases/tag/v0.1.0).
