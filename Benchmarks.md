@@ -51,7 +51,7 @@ timed on its own (16 at once):
 - **ANI and IFF ANIM**: paq8px's image models do better than PAIA's on
   these bitmaps (4.50% against 8.16%, 43.85% against 45.08%), at about
   2.6 KB/s and 2.5 GB of memory a file.
-- **WebP**: only PAIA saves more than 5%: it decodes VP8L and VP8 and
+- **WebP**: the others save about 5% at most, PAIA 15%: it decodes VP8L and VP8 and
   codes their decisions.
 - PAIA compresses at zpaq `-m5`'s speed and extracts twice as fast; the
   verification `a` does doubles its time (`--no-verify` skips it).
