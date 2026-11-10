@@ -58,22 +58,35 @@ timed on its own (16 at once):
 
 ## Against archivers
 
-One archive per set, 8 threads; every file extracted and compared. Size,
-then the time to write / extract. zpaq-std 2.7.0: `-m5`, and `-m3` with
-PAIA's plugin (`-sat:paia:paiagif1:paiaflc1:paiaani1:paiaanim1:paiawebp1`);
-7-Zip 25.01 `-mx9`.
+Measured on 10/11/2026 as the family measures a codec in zpaq-std: the
+same method on both sides, a fast one and a strong one (`-m1` against
+`-m1` with PAIA's codecs, `-m5` against `-m5` with them: zpaq-std 2.7.0,
+`-sat:paia:paiagif1:paiaflc1:paiaani1:paiaanim1:paiawebp1`), and a mixed
+folder: the five sets (124 files, 88.4 MB) among 105 other files of the
+sample corpus (text, documents, images, audio, programs; 23.4 MB). One
+archive per folder, 8 threads; size, then the time to write / extract;
+every file extracted and compared. 7-Zip 25.01 `-mx9` for reference.
 
-| set | zpaq-std + PAIA | 7-Zip | zpaq-std -m5 |
-|---|---|---|---|
-| GIF (39) | **44.82%**, 56.9 / 23.2 s | 96.61%, 6.6 / 0.9 s | 94.53%, 435.2 / 330.6 s |
-| FLI/FLC (28) | **31.60%**, 21.5 / 10.0 s | 46.41%, 3.7 / 0.4 s | 38.69%, 67.9 / 69.2 s |
-| ANI (26) | **7.15%**, 19.9 / 9.5 s | 9.15%, 2.8 / 0.1 s | 7.90%, 35.0 / 31.1 s |
-| IFF ANIM (14) | **45.23%**, 8.6 / 4.6 s | 52.17%, 1.0 / 0.2 s | 49.76%, 25.4 / 26.1 s |
-| WebP (17) | **85.55%**, 28.8 / 11.0 s | 95.44%, 1.2 / 0.2 s | 95.21%, 82.5 / 82.0 s |
+| folder | zpaq-std -m1 | -m1 + PAIA | zpaq-std -m5 | -m5 + PAIA | 7-Zip -mx9 |
+|---|---|---|---|---|---|
+| mixed (229 files, 111.8 MB) | 72.49%, 1.2 / 0.4 s | 46.61%, 105.1 / 29.2 s | 62.79%, 224.5 / 238.1 s | **43.42%**, 174.3 / 85.9 s | 65.55%, 14.3 / 1.7 s |
+| GIF (39) | 100.07%, 0.4 / 0.2 s | 44.82%, 44.2 / 17.0 s | 94.53%, 159.9 / 160.8 s | **44.82%**, 44.2 / 16.8 s | 96.61%, 3.8 / 0.7 s |
+| FLI/FLC (28) | 62.63%, 0.9 / 0.3 s | 32.42%, 18.2 / 8.3 s | 38.69%, 53.4 / 54.1 s | **31.44%**, 19.5 / 8.5 s | 46.41%, 2.9 / 0.4 s |
+| ANI (26) | 17.79%, 0.4 / 0.1 s | 8.63%, 16.8 / 8.9 s | 7.90%, 22.5 / 22.0 s | **6.80%**, 20.4 / 8.3 s | 9.15%, 2.5 / 0.1 s |
+| IFF ANIM (14) | 63.46%, 0.3 / 0.2 s | 45.23%, 7.3 / 4.0 s | 49.76%, 18.7 / 19.7 s | **45.23%**, 7.2 / 3.7 s | 52.17%, 0.9 / 0.2 s |
+| WebP (17) | 95.54%, 0.3 / 0.3 s | 85.55%, 25.7 / 9.9 s | 95.21%, 56.7 / 62.5 s | **85.55%**, 25.5 / 10.5 s | 95.44%, 1.2 / 0.2 s |
 
-In a solid archive the cursors share their frames, which 7-Zip and
-zpaq-std find too (9.15% and 7.90%, against 14.61% and 12.15% a file);
-PAIA keeps a repeated frame once within a file only.
+- In the mixed folder PAIA takes its 124 files and the method takes the
+  rest: 36% smaller with `-m1`, 31% with `-m5`.
+- `-m5` with PAIA writes faster than `-m5` alone, as what PAIA takes
+  skips `-m5`'s model; beside `-m1`, PAIA's speed is what the archive
+  costs (105 s against 1 s for the mixed folder).
+- A set PAIA takes whole gives the same archive with either method (GIF,
+  IFF ANIM, WebP); ANI and FLI/FLC keep some bytes for the method (palettes,
+  headers, PNG frames), where `-m5` does better.
+- In a solid archive the cursors share their frames, which 7-Zip and
+  zpaq-std `-m5` find too (9.15% and 7.90%, against 14.61% and 12.15% a
+  file); PAIA keeps a repeated frame once within a file only.
 
 ## Speed of PAIA alone
 
@@ -86,6 +99,6 @@ decodes, to verify). The other formats' models are Pascal only.
 
 The scripts are in the repository, `scripts/compare/` (its README says
 what each needs): `one.sh` runs one file through one tool and compares,
-`summ.py` adds the lines up, `archivers.sh` makes the archives. Older
+`summ.py` adds the lines up, `archivers.sh` makes the archives (both methods, both sides). Older
 measurements, one model change at a time, are in `doc/CODEC.md`;
 `scripts/bench_dir.sh`, `quick.sh` and `speed.sh` are PAIA's own.
