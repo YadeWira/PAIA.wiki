@@ -36,9 +36,10 @@ it with a ZPAQL decoder.
 
 ## Sizes
 
-On 27 real files (8.6 MB): `-m5` 5.29 MB, `-m3` with PAIA's codecs 3.97
-MB; on zpaq-std's own 175 MB of animated files, 10% smaller than `-m5`
-in less than half the time ([[Benchmarks]]).
+On a mixed folder (124 animated files among 105 others, 111.8 MB), the
+same method on both sides: `-m1` 81.0 MB alone, 52.1 MB with PAIA's
+codecs; `-m5` 70.2 MB alone, 48.5 MB with them, and faster
+([[Benchmarks]]).
 
 ## Next
 
