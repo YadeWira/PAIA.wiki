@@ -46,3 +46,15 @@ codecs; `-m5` 70.2 MB alone, 48.5 MB with them, and faster
 The ZPAQL decoders, first GIF's, with PJA's compiler (`tools/zpaql`),
 within zpaq-std's limits: H at most 2^26 words, a small M, the PCOMP
 well under 64 KB, several files a block.
+
+## `+rcmd`: what PAIA does not take
+
+From zpaq-std 2.9.0, `-sa:...+rcmd` or `-rcmd` sends the files of a
+codec's format that it does not take (a damaged or truncated file, say)
+to the method the codec recommends, and leaves the rest to `-m`/`-ma`.
+PAIA's codecs recommend `-m1` for GIF and WebP (what PAIA leaves of them
+is LZW or VP8 data already: `-m5` gains 2.5 % and 0.2 % there, at 300
+times the time) and `-m5` for FLI/FLC, ANI and IFF ANIM (8 % of an ANI
+against 9.6 % with `-ma:lzma:9`). No `-ma` codec was worth it on any of
+the five. How it was measured, and the table: `doc/PLUGIN.md` in the
+repository.
